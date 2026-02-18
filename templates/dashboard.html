@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Dashboard</h2>
+  <a class="btn btn-dark" href="{% url 'job-create' %}">+ Add Job</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card card-body">
+      <div class="text-muted">Total jobs applied</div>
+      <div class="fs-2 fw-bold">{{ total_jobs }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-body">
+      <div class="text-muted">Interviews</div>
+      <div class="fs-2 fw-bold">{{ interviews }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-body">
+      <div class="text-muted">Offers</div>
+      <div class="fs-2 fw-bold">{{ offers }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">Monthly applications</div>
+  <div class="card-body">
+    <canvas id="monthlyChart" height="90"></canvas>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const labels = {{ labels|safe }};
+  const values = {{ values|safe }};
+
+  const ctx = document.getElementById("monthlyChart");
+  new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [{
+        label: "Applications",
+        data: values,
+        backgroundColor: "rgba(13, 110, 253, 0.35)",
+        borderColor: "rgba(13, 110, 253, 0.9)",
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: { beginAtZero: true, ticks: { precision: 0 } }
+      }
+    }
+  });
+</script>
+{% endblock %}
+
+

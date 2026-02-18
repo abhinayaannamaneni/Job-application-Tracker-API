@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Delete Job{% endblock %}
+
+{% block content %}
+<h2 class="mb-3">Delete job</h2>
+<div class="card card-body">
+  <p>Are you sure you want to delete <strong>{{ job.company_name }}</strong> – {{ job.role }}?</p>
+  <form method="post" class="d-flex gap-2">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Yes, delete</button>
+    <a class="btn btn-outline-dark" href="{% url 'job-list' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}
+
+

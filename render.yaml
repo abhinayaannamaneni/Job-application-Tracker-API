@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: job-application-tracker-api
+    env: python
+    plan: free
+    buildCommand: |
+      pip install -r requirements.txt
+    startCommand: |
+      gunicorn core.wsgi:application
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: USE_SQLITE
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: "your-render-app.onrender.com"
+      - key: SECRET_KEY
+        generateValue: true
+      # Configure these once you create a Render PostgreSQL database
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: job-tracker-db
+          property: database
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: job-tracker-db
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: job-tracker-db
+          property: password
+      - key: POSTGRES_HOST
+        fromDatabase:
+          name: job-tracker-db
+          property: host
+      - key: POSTGRES_PORT
+        fromDatabase:
+          name: job-tracker-db
+          property: port
+
+databases:
+  - name: job-tracker-db
+    plan: free
+
+
